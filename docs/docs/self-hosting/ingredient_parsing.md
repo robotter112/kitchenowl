@@ -27,6 +27,28 @@ environment:
   LLM_API_URL: http://localhost:11434
 ```
 
+Ollama limits the context to 4096 tokens by default. KitchenOwl includes all item names of the household in the prompt so that ingredients map to existing items, and a household with several hundred items exceeds that limit. Ollama then rejects the request and KitchenOwl falls back to the NLP method. Raise the limit with `OLLAMA_CONTEXT_LENGTH` on the Ollama server, or create a model with a larger `num_ctx`:
+
+```sh
+ollama create my-model -f - <<EOF
+FROM gemma4:12b
+PARAMETER num_ctx 16384
+EOF
+```
+
+### Thinking models
+
+Models such as `gemma4` or `qwen3` think before answering by default. For extracting ingredients this mostly costs time: on a local GPU a single recipe can take several minutes. Set `LLM_REASONING_EFFORT` to pass LiteLLM's [`reasoning_effort`](https://docs.litellm.ai/docs/reasoning_content) with every request; for Ollama, `none` disables thinking:
+
+```yml
+environment:
+  LLM_MODEL: ollama/gemma4
+  LLM_API_URL: http://localhost:11434
+  LLM_REASONING_EFFORT: none
+```
+
+The accepted values depend on the provider. Leave it unset to keep the provider's default.
+
 ## OpenRouter
 
 Prefix the model name with `openrouter/`:

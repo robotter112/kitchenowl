@@ -12,6 +12,7 @@ from app.models import Household, Item
 LLM_MODEL = os.getenv("LLM_MODEL")
 LLM_API_URL = os.getenv("LLM_API_URL")
 NLP_IF_EN = os.getenv("NLP_IF_EN")
+LLM_REASONING_EFFORT = os.getenv("LLM_REASONING_EFFORT")
 
 
 def completion(*args, **kwargs):
@@ -19,6 +20,10 @@ def completion(*args, **kwargs):
     # never configure an LLM: import it on the first call only.
     from litellm import completion as litellm_completion
 
+    # Thinking models (e.g. gemma4 or qwen3 on Ollama) reason before every answer
+    # by default, which makes a single ingredient list take minutes on local hardware.
+    if LLM_REASONING_EFFORT:
+        kwargs.setdefault("reasoning_effort", LLM_REASONING_EFFORT)
     return litellm_completion(*args, **kwargs)
 
 
