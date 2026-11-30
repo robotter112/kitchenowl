@@ -61,6 +61,17 @@ class IngredientParsingResult:
         return f"{self.originalText} -> {self.name} ({self.description})"
 
 
+LLM_EXTRA_INSTRUCTIONS = os.getenv("LLM_EXTRA_INSTRUCTIONS")
+
+
+def withExtraInstructions(systemMessage: str) -> str:
+    # Lets self-hosters add rules in their own language, e.g. how to map
+    # ingredients to the item names their household uses.
+    if not LLM_EXTRA_INSTRUCTIONS:
+        return systemMessage
+    return f"{systemMessage}\nAdditional instructions:\n{LLM_EXTRA_INSTRUCTIONS}\n"
+
+
 def parseNLP(ingredients: list[str]) -> list[IngredientParsingResult]:
     # The NLP model (with nltk) takes about 185 MB: import it on first use only
     import ingredient_parser
@@ -127,7 +138,7 @@ Return only JSON and nothing else.
     messages = [
         {
             "role": "system",
-            "content": systemMessage,
+            "content": withExtraInstructions(systemMessage),
         },
         {
             "role": "user",

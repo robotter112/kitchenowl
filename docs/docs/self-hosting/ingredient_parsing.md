@@ -54,3 +54,14 @@ environment:
 KitchenOwl uses [LiteLLM](https://github.com/BerriAI/litellm), so any provider supported by LiteLLM (such as Anthropic, Google Gemini, Mistral, Groq, Azure, AWS Bedrock, and more) can be configured by setting `LLM_MODEL` and the provider's corresponding API key environment variable.
 
 See the [LiteLLM Providers documentation](https://docs.litellm.ai/docs/providers) for model prefixes and required environment variables.
+
+## Additional instructions
+
+The prompts are written in English and cannot know how your household names its items. `LLM_EXTRA_INSTRUCTIONS` is appended to every prompt (ingredient parsing, scraping and the recipe generator). Writing it in your household language works well, for example to map synonyms to the items you already have:
+
+```yml
+environment:
+  LLM_EXTRA_INSTRUCTIONS: |
+    - Suche vor jeder Zutat einen vorhandenen Artikel, der dasselbe meint, auch bei Synonymen oder allgemeineren Begriffen (z. B. "Bacon" -> "Speck", "Paprikapulver" -> "Paprikagewürz"). Übernimm diesen Namen exakt.
+    - Sorten wie "edelsüß" gehören in description.
+```

@@ -5,7 +5,12 @@ from typing import Any, cast
 from app.config import SUPPORTED_LANGUAGES
 from app.models import Household, Item
 from app.models.tag import Tag
-from app.service.ingredient_parsing import LLM_API_URL, LLM_MODEL, completion
+from app.service.ingredient_parsing import (
+    LLM_API_URL,
+    LLM_MODEL,
+    completion,
+    withExtraInstructions,
+)
 
 LLM_RECIPE_GENERATION = (
     bool(LLM_MODEL) and os.getenv("LLM_RECIPE_GENERATION", "True").lower() == "true"
@@ -77,7 +82,10 @@ Return only JSON and nothing else.
     response = completion(
         model=cast(str, LLM_MODEL),
         api_base=LLM_API_URL,
-        messages=[{"role": "system", "content": systemMessage}, *messages],
+        messages=[
+            {"role": "system", "content": withExtraInstructions(systemMessage)},
+            *messages,
+        ],
         response_format={
             "type": "json_schema",
             "json_schema": {"name": "recipe", "strict": True, "schema": RECIPE_SCHEMA},

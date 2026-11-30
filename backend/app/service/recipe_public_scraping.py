@@ -7,7 +7,11 @@ from urllib.parse import urljoin, urlparse
 from flask import current_app
 from html_text import extract_text
 from app.models.tag import Tag
-from app.service.ingredient_parsing import completion, parseIngredientsStream
+from app.service.ingredient_parsing import (
+    completion,
+    parseIngredientsStream,
+    withExtraInstructions,
+)
 from app.models import Recipe, Item, Household
 from app.config import SUPPORTED_LANGUAGES
 
@@ -232,7 +236,7 @@ Return only JSON and nothing else.
     messages = [
         {
             "role": "system",
-            "content": systemMessage,
+            "content": withExtraInstructions(systemMessage),
         },
         {
             "role": "user",
