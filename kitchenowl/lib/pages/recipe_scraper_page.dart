@@ -241,6 +241,16 @@ class _RecipeScraperPageState extends State<RecipeScraperPage> {
                   constraints: const BoxConstraints.expand(width: 1600),
                   child: CustomScrollView(
                     slivers: [
+                      if (state.newItems > 0)
+                        SliverPadding(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                          sliver: SliverToBoxAdapter(
+                            child: Text(
+                              AppLocalizations.of(context)!
+                                  .recipeImportNewItems(state.newItems),
+                            ),
+                          ),
+                        ),
                       SliverPadding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         sliver: SliverToBoxAdapter(

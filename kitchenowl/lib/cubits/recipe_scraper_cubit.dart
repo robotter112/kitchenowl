@@ -110,6 +110,13 @@ class RecipeScraperLoadedState extends RecipeScraperState {
           ),
         );
 
+  /// The number of items the household does not have yet
+  int get newItems => items.values.nonNulls
+      .where((item) => item.id == null)
+      .map((item) => item.name.toLowerCase())
+      .toSet()
+      .length;
+
   RecipeScraperLoadedState copyWith({
     Recipe? recipe,
     Map<String, RecipeItem?>? items,

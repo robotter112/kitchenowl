@@ -11,12 +11,16 @@ class ItemSearchPage extends StatefulWidget {
   final List<Item> selectedItems;
   final String? title;
 
+  /// Searched when the page is opened, typing replaces it.
+  final String initialQuery;
+
   const ItemSearchPage({
     super.key,
     required this.household,
     this.multiple = true,
     this.title,
     this.selectedItems = const [],
+    this.initialQuery = '',
   });
 
   @override
@@ -31,6 +35,16 @@ class _ItemSearchPageState extends State<ItemSearchPage> {
   void initState() {
     super.initState();
     cubit = ItemSearchCubit(widget.household, widget.selectedItems);
+    if (widget.initialQuery.isNotEmpty) {
+      searchController.value = TextEditingValue(
+        text: widget.initialQuery,
+        selection: TextSelection(
+          baseOffset: 0,
+          extentOffset: widget.initialQuery.length,
+        ),
+      );
+      cubit.search(widget.initialQuery);
+    }
   }
 
   @override

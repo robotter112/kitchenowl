@@ -63,11 +63,21 @@ class StringItemMatch extends StatelessWidget {
             child: AspectRatio(
               aspectRatio: 1,
               child: item != null
-                  ? ShoppingItemWidget(
-                      item: item!,
-                      selected: true,
-                      onPressed: (_) => _onPressed(context),
-                      onLongPressed: (_) => _onLongPressed(context),
+                  ? Badge(
+                      isLabelVisible: item!.id == null,
+                      backgroundColor:
+                          Theme.of(context).colorScheme.tertiaryContainer,
+                      textColor:
+                          Theme.of(context).colorScheme.onTertiaryContainer,
+                      label: Text(AppLocalizations.of(context)!.itemNew),
+                      alignment: AlignmentDirectional.topEnd,
+                      offset: const Offset(-12, 0),
+                      child: ShoppingItemWidget(
+                        item: item!,
+                        selected: true,
+                        onPressed: (_) => _onPressed(context),
+                        onLongPressed: (_) => _onLongPressed(context),
+                      ),
                     )
                   : Center(
                       child: SizedBox(
@@ -110,6 +120,7 @@ class StringItemMatch extends StatelessWidget {
             multiple: false,
             title: string,
             selectedItems: item != null ? [item!] : const [],
+            initialQuery: item?.name ?? '',
           ),
         )) ??
         [];

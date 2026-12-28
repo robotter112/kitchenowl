@@ -201,6 +201,7 @@
       }
     }
   },
+  "@itemNew": {},
   "@itemRemoveInteraction": {},
   "@itemSize": {},
   "@items": {},
@@ -445,6 +446,14 @@
   },
   "@recipeEmpty": {},
   "@recipeEmptySearch": {},
+  "@recipeImportNewItems": {
+    "placeholders": {
+      "count": {
+        "example": "2",
+        "type": "int"
+      }
+    }
+  },
   "@recipeGoToInHousehold": {
     "placeholders": {
       "householdName": {
@@ -734,6 +743,7 @@
   "ingredientsOptional": "Optional ingredients",
   "itemDelete": "Delete item",
   "itemDeleteConfirmation": "Are you sure you want to delete {item}? This will remove the item from any recipe containing it.",
+  "itemNew": "New",
   "itemRemoveInteraction": "Remove item interaction",
   "itemSize": "Item size",
   "items": "Items",
@@ -855,6 +865,7 @@
   "recipeEdit": "Edit recipe",
   "recipeEmpty": "No recipes, start by adding one!",
   "recipeEmptySearch": "No recipes found :(",
+  "recipeImportNewItems": "{count, plural, =1{1 new item will be created.} other{{count} new items will be created.}} Tap an ingredient to use another item instead.",
   "recipeGenerate": "Generate recipe with AI",
   "recipeGenerateFollowUpAnother": "Suggest a different recipe",
   "recipeGenerateFollowUpDetailed": "Explain the steps in more detail",
