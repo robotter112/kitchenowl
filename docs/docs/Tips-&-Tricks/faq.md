@@ -30,6 +30,6 @@ See [Server Management](../reference/management.md) for all available commands.
 
 You need to back up both your database (SQLite file or PostgreSQL dump) and your uploaded images (`STORAGE_PATH/upload`, default `/data/upload`). See the [Backup & Restore](../self-hosting/backup.md) guide for step-by-step instructions.
 
-## Ingredient detection isn't accurate for non-English recipes
+## An ingredient of my recipe is not detected correctly
 
-The default local NLP model is trained on English ingredients. For other languages (or automatic translation to your household language), configure an LLM provider such as OpenAI, Ollama, or OpenRouter. See [AI & Ingredient Parsing](../self-hosting/ingredient_parsing.md).
+KitchenOwl finds ingredients with the default items it knows in many languages. If a common word of your language is missing, you can [add it without programming](../self-hosting/ingredient_parsing.md). For better results with unusual ingredients, configure an LLM provider such as OpenAI, Ollama, or OpenRouter. See [AI & Ingredient Parsing](../self-hosting/ingredient_parsing.md).

@@ -8,6 +8,7 @@ from flask import current_app
 
 from app.config import SUPPORTED_LANGUAGES
 from app.models import Household, Item
+from app.service.item_matching import ItemMatcher
 
 LLM_MODEL = os.getenv("LLM_MODEL")
 LLM_API_URL = os.getenv("LLM_API_URL")
@@ -50,43 +51,24 @@ class IngredientParsingResult:
     name: str | None = None
     description: str | None = None
     optional: bool = False
+    item: Item | None = None
 
-    def __init__(self, original_text, name, description, optional: bool = False):
+    def __init__(
+        self,
+        original_text,
+        name,
+        description,
+        optional: bool = False,
+        item: Item | None = None,
+    ):
         self.originalText = original_text
         self.name = name
         self.description = description
         self.optional = optional
+        self.item = item
 
     def __str__(self):
         return f"{self.originalText} -> {self.name} ({self.description})"
-
-
-def parseNLP(ingredients: list[str]) -> list[IngredientParsingResult]:
-    # The NLP model (with nltk) takes about 185 MB: import it on first use only
-    import ingredient_parser
-    import ingredient_parser.dataclasses
-
-    def nlpAmountToDescription(
-        amount: ingredient_parser.dataclasses.IngredientAmount
-        | ingredient_parser.dataclasses.CompositeIngredientAmount,
-    ) -> str:
-        if isinstance(amount, ingredient_parser.dataclasses.CompositeIngredientAmount):
-            return amount.text
-        return f"{amount.quantity} {amount.unit}"
-
-    def parseNLPSingle(ingredient: str) -> IngredientParsingResult:
-        parsed = ingredient_parser.parse_ingredient(ingredient)
-        if isinstance(parsed.name, list):
-            name = parsed.name[0].text if parsed.name else None
-        else:
-            name = parsed.name.text
-        description = (
-            nlpAmountToDescription(parsed.amount[0]) if len(parsed.amount) > 0 else ""
-        )
-        # description = description + (" " if description else "") + (parsed.comment.text if parsed.comment else "") # Usually cooking instructions
-        return IngredientParsingResult(ingredient, name, description)
-
-    return [parseNLPSingle(e) for e in ingredients]
 
 
 def parseLLM(
@@ -171,34 +153,42 @@ Return only JSON and nothing else.
 
 def parseIngredientsStream(
     ingredients: list[str],
-    targetLanguageCode: str | None = None,
+    household: Household,
     sourceLanguageCode: str | None = None,
-    household: Household | None = None,
 ) -> Generator[dict[str, Any], None, list[IngredientParsingResult]]:
+    if not ingredients:
+        return []
     en_pattern = r"^en"
+    matcher = ItemMatcher(household, ingredients, sourceLanguageCode)
 
     if LLM_MODEL:
         if not NLP_IF_EN and not re.match(en_pattern, sourceLanguageCode or ""):
             yield {"status": "detecting_ingredients_ai"}
             try:
-                res = parseLLM(ingredients, targetLanguageCode, household)
+                res = parseLLM(ingredients, household.language, household)
                 if res:
+                    for result in res:
+                        match = matcher.match_name(result.name or "")
+                        result.name, result.item = match.name, match.item
                     return res
             except Exception:
                 current_app.logger.exception("Error parsing ingredients")
     yield {"status": "detecting_ingredients"}
-    return parseNLP(ingredients)
+    results: list[IngredientParsingResult] = []
+    for line, matches in zip(ingredients, matcher.match_lines(ingredients)):
+        results += [
+            IngredientParsingResult(m.text, m.name, m.description, item=m.item)
+            for m in matches
+        ] or [IngredientParsingResult(line, None, None)]
+    return results
 
 
 def parseIngredients(
     ingredients: list[str],
-    targetLanguageCode: str | None = None,
+    household: Household,
     sourceLanguageCode: str | None = None,
-    household: Household | None = None,
 ) -> list[IngredientParsingResult]:
-    gen = parseIngredientsStream(
-        ingredients, targetLanguageCode, sourceLanguageCode, household
-    )
+    gen = parseIngredientsStream(ingredients, household, sourceLanguageCode)
     try:
         while True:
             next(gen)

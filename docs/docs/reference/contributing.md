@@ -44,7 +44,6 @@ The `description` is a descriptive summary of the change the PR will make.
     - Install dependencies with `uv sync`
     - Install the pre-commit hooks: `uv run pre-commit install`
     - Optionally, activate your Python environment: `source .venv/bin/activate` (allows you to omit `uv run` in the following steps; deactivate with `deactivate`)
-    - Initialize/upgrade requirements for the recipe scraper: `uv run python -c "import nltk; nltk.download('averaged_perceptron_tagger_eng', download_dir='.venv/nltk_data')"`
     - Initialize/upgrade the SQLite database: `uv run flask db upgrade`
     - Run the debug server: `uv run wsgi.py`
     - The backend should be reachable at `localhost:5000`

@@ -1,0 +1,1547 @@
+{
+  "not_edible": [
+    "batteries",
+    "button_cells",
+    "cleaning_supplies",
+    "cotton_swabs",
+    "cough_drops",
+    "cough_syrup",
+    "crepe_tape",
+    "detergent_sheets",
+    "diarrhea_remedy",
+    "dish_soap",
+    "dishwashing_liquid",
+    "dishwashing_powder",
+    "disinfectant",
+    "ear_swabs",
+    "funeral_card",
+    "light_bulb",
+    "matches",
+    "pepper_mill",
+    "pet_food",
+    "potting_soil",
+    "powder",
+    "salt_mill",
+    "shoe_insoles",
+    "spatula",
+    "tape",
+    "tooth_picks",
+    "vitamin_tablets",
+    "wipes",
+    "wrapping_paper"
+  ],
+  "languages": {
+    "ar": {
+      "and": [
+        "و"
+      ],
+      "or": [
+        "أو"
+      ]
+    },
+    "bg": {
+      "and": [
+        "и"
+      ],
+      "or": [
+        "или"
+      ],
+      "notes": [
+        "за",
+        "с"
+      ],
+      "units": [
+        "бр",
+        "гр",
+        "кг",
+        "л",
+        "мл",
+        "с",
+        "ч",
+        "чаша",
+        "лъжица",
+        "лъжици",
+        "пакет"
+      ]
+    },
+    "ca": {
+      "and": [
+        "i"
+      ],
+      "or": [
+        "o"
+      ],
+      "notes": [
+        "per",
+        "amb"
+      ]
+    },
+    "cs": {
+      "and": [
+        "a"
+      ],
+      "or": [
+        "nebo"
+      ],
+      "notes": [
+        "na",
+        "do",
+        "s",
+        "se"
+      ],
+      "units": [
+        "gram",
+        "hrnek",
+        "hrst",
+        "konzerva",
+        "kostka",
+        "kus",
+        "kusy",
+        "lžíce",
+        "lžička",
+        "lžičky",
+        "litr",
+        "balení",
+        "plátek",
+        "plátky",
+        "sáček",
+        "snítka",
+        "stroužek",
+        "stroužky",
+        "svazek",
+        "špetka"
+      ],
+      "names": {
+        "soli": "salt"
+      }
+    },
+    "da": {
+      "and": [
+        "og"
+      ],
+      "or": [
+        "eller"
+      ],
+      "notes": [
+        "til",
+        "med"
+      ],
+      "units": [
+        "bundt",
+        "dl",
+        "dåse",
+        "fed",
+        "gram",
+        "håndfuld",
+        "knivspids",
+        "kop",
+        "liter",
+        "nip",
+        "pakke",
+        "skive",
+        "skiver",
+        "spsk",
+        "stk",
+        "stykke",
+        "tsk"
+      ],
+      "names": {
+        "bladselleri": "celery",
+        "farin": "sugar",
+        "hvidløgsfed": "garlic",
+        "hønsebouillon": "chicken_broth",
+        "kyllingebrystfilet": "chicken_breast",
+        "piskefløde": "cream",
+        "rasp": "breadcrumbs",
+        "sort peber": "pepper",
+        "vaniljestang": "vanilla",
+        "æggeblomme": "egg_yolk"
+      }
+    },
+    "de": {
+      "and": [
+        "und"
+      ],
+      "or": [
+        "oder"
+      ],
+      "notes": [
+        "für",
+        "zum",
+        "zur",
+        "mit"
+      ],
+      "units": [
+        "Becher",
+        "Beutel",
+        "Blatt",
+        "Blätter",
+        "Bund",
+        "Dose",
+        "Dosen",
+        "Esslöffel",
+        "EL",
+        "Flasche",
+        "Glas",
+        "Gläser",
+        "Gramm",
+        "Handvoll",
+        "Kopf",
+        "Köpfe",
+        "Liter",
+        "Messerspitze",
+        "Packung",
+        "Packungen",
+        "Paar",
+        "Päckchen",
+        "Portion",
+        "Prise",
+        "Prisen",
+        "Scheibe",
+        "Scheiben",
+        "Schuss",
+        "Spritzer",
+        "Stange",
+        "Stangen",
+        "Stück",
+        "Stücke",
+        "Tasse",
+        "Tassen",
+        "Teelöffel",
+        "Tropfen",
+        "TL",
+        "Würfel",
+        "Zehe",
+        "Zehen",
+        "Zweig",
+        "Zweige",
+        "etwas"
+      ],
+      "names": {
+        "Basilikumblätter": "basil",
+        "Butterflöckchen": "butter",
+        "Butterschmalz": null,
+        "Ei": "eggs",
+        "Erdäpfel": "potatoes",
+        "Geflügelfond": "chicken_broth",
+        "Gemüsebrühepulver": "vegetable_broth",
+        "Gemüsefond": "vegetable_broth",
+        "grüne Bohnen": null,
+        "Hühnerbrühe": "chicken_broth",
+        "Hühnerfond": "chicken_broth",
+        "Karotte": "carrots",
+        "Karotten": "carrots",
+        "Knoblauchzehe": "garlic",
+        "Knoblauchzehen": "garlic",
+        "Kokosblütenzucker": null,
+        "Korianderpulver": "coriander",
+        "Kreuzkümmelpulver": "cumin",
+        "Kurkumapulver": "turmeric",
+        "Lasagneblätter": "lasagna_plates",
+        "Lasagneplatten": "lasagna_plates",
+        "Lauchstange": "leek",
+        "Lauchzwiebel": "spring_onions",
+        "Lauchzwiebeln": "spring_onions",
+        "Lebensmittelfarbe": "food_coloring",
+        "Lorbeerblätter": "bay_leaf",
+        "Mandelmilch": null,
+        "Minzblätter": "mint",
+        "Möhre": "carrots",
+        "Möhren": "carrots",
+        "Natron": "baking_soda",
+        "Naturjoghurt": "yogurt",
+        "Paprikapulver": "paprika_seasoning",
+        "Paprikaschote": "peppers",
+        "Rinderbrühe": "beef_broth",
+        "Rinderfond": "beef_broth",
+        "Rindsuppe": "beef_broth",
+        "Rosmarinzweige": "rosemary",
+        "Salatgurke": "cucumber",
+        "Salatmayonnaise": "mayonnaise",
+        "Salbeiblätter": "sage",
+        "Schlagobers": "cream",
+        "Schlagsahne": "cream",
+        "Semmelbrösel": "breadcrumbs",
+        "Sesamkörner": "sesame",
+        "Sesamsamen": "sesame",
+        "Speisestärke": "cornstarch",
+        "Staubzucker": "powdered_sugar",
+        "Stärke": "cornstarch",
+        "Suppengrün": "soup_vegetables",
+        "Thymianzweige": "thyme",
+        "Tomatenketchup": "ketchup",
+        "Topfen": "quark",
+        "Trockenhefe": "dry_yeast",
+        "Vanilleextrakt": "vanilla_extract",
+        "Vanillepuddingpulver": "vanilla_pudding",
+        "Vanilleschote": "vanilla",
+        "Vollmilch": "milk",
+        "Zartbitterschokolade": "chocolate",
+        "Zuckerschoten": "snap_peas"
+      }
+    },
+    "el": {
+      "and": [
+        "και"
+      ],
+      "or": [
+        "ή"
+      ],
+      "notes": [
+        "για",
+        "με"
+      ],
+      "units": [
+        "γρ",
+        "γραμμάρια",
+        "κιλό",
+        "κλωνάρι",
+        "κομμάτι",
+        "κουταλάκι",
+        "κουταλιά",
+        "κουταλιές",
+        "ματσάκι",
+        "πρέζα",
+        "σκελίδα",
+        "σκελίδες",
+        "φέτα",
+        "φέτες",
+        "φλιτζάνι",
+        "φλιτζάνια"
+      ]
+    },
+    "en": {
+      "and": [
+        "and"
+      ],
+      "or": [
+        "or"
+      ],
+      "notes": [
+        "for",
+        "with"
+      ],
+      "units": [
+        "bag",
+        "bottle",
+        "box",
+        "bunch",
+        "can",
+        "cans",
+        "clove",
+        "cloves",
+        "container",
+        "cup",
+        "cups",
+        "dash",
+        "drop",
+        "drops",
+        "gram",
+        "grams",
+        "handful",
+        "head",
+        "jar",
+        "kilogram",
+        "lb",
+        "lbs",
+        "liter",
+        "litre",
+        "ounce",
+        "ounces",
+        "oz",
+        "package",
+        "packet",
+        "piece",
+        "pieces",
+        "pinch",
+        "pint",
+        "pound",
+        "pounds",
+        "quart",
+        "quarts",
+        "slice",
+        "slices",
+        "sprig",
+        "sprigs",
+        "stalk",
+        "stalks",
+        "stick",
+        "sticks",
+        "tablespoon",
+        "tablespoons",
+        "tbsp",
+        "teaspoon",
+        "teaspoons",
+        "tin",
+        "tsp"
+      ],
+      "varieties": [
+        "baby",
+        "black",
+        "boneless",
+        "brown",
+        "chopped",
+        "cooked",
+        "crushed",
+        "cubed",
+        "dark",
+        "dried",
+        "extra",
+        "fine",
+        "finely",
+        "firm",
+        "freshly",
+        "fresh",
+        "frozen",
+        "full",
+        "fat",
+        "grated",
+        "green",
+        "ground",
+        "large",
+        "leaf",
+        "leaves",
+        "lean",
+        "light",
+        "liquid",
+        "low",
+        "medium",
+        "melted",
+        "minced",
+        "organic",
+        "peeled",
+        "plain",
+        "raw",
+        "red",
+        "ripe",
+        "salted",
+        "shredded",
+        "skinless",
+        "sliced",
+        "small",
+        "soft",
+        "softened",
+        "toasted",
+        "unsalted",
+        "unsweetened",
+        "virgin",
+        "warm",
+        "white",
+        "whole",
+        "yellow"
+      ],
+      "names": {
+        "almond butter": null,
+        "almond flour": null,
+        "almond milk": null,
+        "apple pie spice": null,
+        "aubergine": "eggplant",
+        "avocado oil": null,
+        "beef bouillon": "beef_broth",
+        "beef stock": "beef_broth",
+        "bell pepper": "peppers",
+        "bicarbonate of soda": "baking_soda",
+        "black cumin": null,
+        "black cumin seeds": null,
+        "black pepper": "pepper",
+        "black tea": "tea",
+        "butter beans": null,
+        "caster sugar": "sugar",
+        "cayenne": "cayenne_pepper",
+        "celery salt": null,
+        "celery seeds": null,
+        "chicken bouillon": "chicken_broth",
+        "chicken stock": "chicken_broth",
+        "chickpea flour": null,
+        "chili flakes": null,
+        "chili sauce": null,
+        "chilli flakes": null,
+        "chilli powder": "chili_powder",
+        "clove garlic": "garlic",
+        "clove of garlic": "garlic",
+        "cloves garlic": "garlic",
+        "cloves of garlic": "garlic",
+        "cocoa butter": null,
+        "cocoa powder": "cocoa",
+        "coconut flour": null,
+        "coconut sugar": null,
+        "confectioner's sugar": "powdered_sugar",
+        "confectioners sugar": "powdered_sugar",
+        "confectioners' sugar": "powdered_sugar",
+        "cooking spray": null,
+        "coriander leaves": "cilantro",
+        "cornflour": "cornstarch",
+        "courgette": "zucchini",
+        "cream of tartar": null,
+        "deli chicken": null,
+        "double cream": "cream",
+        "egg white": "eggs",
+        "espresso powder": null,
+        "evaporated milk": null,
+        "fennel seeds": null,
+        "fish sauce": null,
+        "fresh coriander": "cilantro",
+        "garbanzo beans": "chickpeas",
+        "garlic clove": "garlic",
+        "garlic cloves": "garlic",
+        "garlic paste": "garlic",
+        "garlic powder": "garlic_granules",
+        "garlic salt": null,
+        "ginger paste": "ginger",
+        "granulated garlic": "garlic_granules",
+        "green beans": null,
+        "green bell pepper": "peppers",
+        "green onion": "spring_onions",
+        "green pepper": "peppers",
+        "green tea": "tea",
+        "ground beef": "beef",
+        "ground meat": null,
+        "ground pepper": "pepper",
+        "ground pork": null,
+        "head of garlic": "garlic",
+        "heavy cream": "cream",
+        "hoisin sauce": null,
+        "hot sauce": null,
+        "icing sugar": "powdered_sugar",
+        "linguini": "linguine",
+        "marinara sauce": null,
+        "mayo": "mayonnaise",
+        "mince": null,
+        "minced beef": "beef",
+        "minced meat": null,
+        "miso": "miso_paste",
+        "mixed nuts": null,
+        "mustard seeds": null,
+        "nigella seeds": null,
+        "nutritional yeast": "yeast_flakes",
+        "nuts": null,
+        "oat flour": null,
+        "oats": "oatmeal",
+        "onion soup mix": null,
+        "orange bell pepper": "peppers",
+        "oyster sauce": null,
+        "paprika powder": "paprika_seasoning",
+        "pepperoni": null,
+        "pork mince": null,
+        "potato starch": null,
+        "protein powder": null,
+        "pumpkin pie spice": null,
+        "red bell pepper": "peppers",
+        "red chili flakes": null,
+        "red pepper": "peppers",
+        "red pepper flakes": null,
+        "rice flour": null,
+        "rice wine": null,
+        "rice wine vinegar": "rice_vinegar",
+        "rolled oats": "oatmeal",
+        "rye flour": null,
+        "self raising flour": "flour",
+        "self-rising flour": "flour",
+        "sesame seeds": "sesame",
+        "shaoxing wine": null,
+        "single cream": "cream",
+        "swordfish": null,
+        "vanilla bean": "vanilla",
+        "vanilla bean paste": "vanilla",
+        "veal stock": null,
+        "vegetable bouillon": "vegetable_broth",
+        "vegetable stock": "vegetable_broth",
+        "veggie broth": "vegetable_broth",
+        "veggie stock": "vegetable_broth",
+        "whipped topping": null,
+        "white pepper": "pepper",
+        "worcestershire sauce": "worcester_sauce",
+        "yellow bell pepper": "peppers",
+        "yellow pepper": "peppers",
+        "yolk": "egg_yolk"
+      }
+    },
+    "es": {
+      "and": [
+        "y",
+        "e"
+      ],
+      "or": [
+        "o",
+        "u"
+      ],
+      "notes": [
+        "para",
+        "con"
+      ],
+      "units": [
+        "bote",
+        "cucharada",
+        "cucharadas",
+        "cucharadita",
+        "cucharaditas",
+        "diente",
+        "gramos",
+        "hoja",
+        "hojas",
+        "lata",
+        "litro",
+        "manojo",
+        "paquete",
+        "pizca",
+        "puñado",
+        "rama",
+        "ramas",
+        "rebanada",
+        "rebanadas",
+        "sobre",
+        "taza",
+        "tazas",
+        "trozo",
+        "vaso"
+      ],
+      "names": {
+        "azúcar glas": "powdered_sugar",
+        "carne picada": null,
+        "champiñones": "mushrooms",
+        "diente de ajo": "garlic",
+        "dientes de ajo": "garlic",
+        "leche de almendras": null,
+        "levadura química": "baking_powder",
+        "nueces": "walnuts",
+        "pan rallado": "breadcrumbs",
+        "pipas de girasol": "sunflower_seeds",
+        "yema": "egg_yolk",
+        "yemas": "egg_yolk"
+      }
+    },
+    "et": {
+      "and": [
+        "ja"
+      ],
+      "or": [
+        "või"
+      ]
+    },
+    "eu": {
+      "and": [
+        "eta"
+      ],
+      "or": [
+        "edo"
+      ]
+    },
+    "fa": {
+      "and": [
+        "و"
+      ],
+      "or": [
+        "یا"
+      ]
+    },
+    "fi": {
+      "and": [
+        "ja"
+      ],
+      "or": [
+        "tai"
+      ],
+      "units": [
+        "dl",
+        "gramma",
+        "kpl",
+        "litra",
+        "nippu",
+        "pala",
+        "pkt",
+        "prk",
+        "pussi",
+        "rkl",
+        "ripaus",
+        "tl",
+        "tlk",
+        "viipale",
+        "prk",
+        "kpl"
+      ],
+      "names": {
+        "jauhoja": "flour",
+        "kananmuna": "eggs",
+        "kananmunaa": "eggs",
+        "kermaviili": "sour_cream",
+        "kirsikkatomaatteja": "cherry_tomatoes",
+        "leivinjauhetta": "baking_powder",
+        "maitoa": "milk",
+        "munaa": "eggs",
+        "mustapippuri": "pepper",
+        "perunaa": "potatoes",
+        "pizzajauhoja": "flour",
+        "porkkanaa": "carrots",
+        "rypsiöljy": "rapeseed_oil",
+        "seesaminsiemenet": "sesame",
+        "seesaminsiemeniä": "sesame",
+        "sipulin varsia": "spring_onions",
+        "taloussokeri": "sugar",
+        "tomaatteja": "tomatoes",
+        "tomaattia": "tomatoes",
+        "valkosipulinkynsi": "garlic",
+        "valkosipulinkynttä": "garlic",
+        "vehnäjauhoja": "wheat_flour",
+        "vettä": "water",
+        "voita": "butter"
+      }
+    },
+    "fr": {
+      "and": [
+        "et"
+      ],
+      "or": [
+        "ou"
+      ],
+      "notes": [
+        "pour",
+        "avec"
+      ],
+      "units": [
+        "botte",
+        "boîte",
+        "bouquet",
+        "branche",
+        "brin",
+        "brins",
+        "cuillère",
+        "cuillères",
+        "cuil",
+        "feuille",
+        "feuilles",
+        "gousse",
+        "gousses",
+        "gramme",
+        "grammes",
+        "litre",
+        "morceau",
+        "paquet",
+        "pincée",
+        "poignée",
+        "sachet",
+        "sachets",
+        "tasse",
+        "tranche",
+        "tranches",
+        "verre"
+      ],
+      "names": {
+        "bouillon de volaille": "chicken_broth",
+        "crème liquide": "cream",
+        "fond de veau": "beef_broth",
+        "fond de volaille": "chicken_broth",
+        "gousse d'ail": "garlic",
+        "gousses d'ail": "garlic",
+        "jaune d'œuf": "egg_yolk",
+        "jaunes d'œufs": "egg_yolk",
+        "lait d'amande": null,
+        "pignons": "pine_nuts",
+        "pâte brisée": null,
+        "pâte filo": null,
+        "pâte sablée": null,
+        "sucre glace": "powdered_sugar"
+      }
+    },
+    "he": {
+      "and": [
+        "ו"
+      ],
+      "or": [
+        "או"
+      ]
+    },
+    "hr": {
+      "and": [
+        "i"
+      ],
+      "or": [
+        "ili"
+      ],
+      "notes": [
+        "za",
+        "s",
+        "sa"
+      ],
+      "units": [
+        "čaša",
+        "gram",
+        "komad",
+        "kriška",
+        "list",
+        "litra",
+        "prstohvat",
+        "režanj",
+        "šaka",
+        "šalica",
+        "vezica",
+        "žlica",
+        "žlice",
+        "žličica",
+        "žličice"
+      ]
+    },
+    "hu": {
+      "and": [
+        "és"
+      ],
+      "or": [
+        "vagy"
+      ],
+      "units": [
+        "bögre",
+        "csipet",
+        "csokor",
+        "csomag",
+        "darab",
+        "db",
+        "dkg",
+        "ek",
+        "evőkanál",
+        "fej",
+        "gerezd",
+        "gramm",
+        "kávéskanál",
+        "kiskanál",
+        "konzerv",
+        "kk",
+        "liter",
+        "marék",
+        "pohár",
+        "szál",
+        "szelet",
+        "teáskanál",
+        "tk"
+      ],
+      "names": {
+        "burgonya": "potatoes",
+        "búzafinomliszt": "wheat_flour",
+        "finomliszt": "flour",
+        "kristálycukor": "sugar",
+        "lila hagyma": "red_onions",
+        "napraforgóolaj": "sunflower_oil",
+        "olívaolaj": "olive_oil",
+        "petrezselyem": "parsley",
+        "túró": "quark",
+        "vöröshagyma": "onion"
+      }
+    },
+    "id": {
+      "and": [
+        "dan"
+      ],
+      "or": [
+        "atau"
+      ],
+      "notes": [
+        "untuk",
+        "dengan"
+      ],
+      "units": [
+        "buah",
+        "butir",
+        "ekor",
+        "gelas",
+        "gram",
+        "kg",
+        "lembar",
+        "liter",
+        "ml",
+        "potong",
+        "ruas",
+        "sdm",
+        "sdt",
+        "secukupnya",
+        "siung",
+        "tangkai"
+      ],
+      "names": {
+        "daun jeruk": null,
+        "daun salam": "bay_leaf",
+        "kecap inggris": "worcester_sauce",
+        "kecap manis": "soy_sauce",
+        "merica": "pepper",
+        "merica bubuk": "pepper",
+        "saus sambal": null
+      }
+    },
+    "it": {
+      "and": [
+        "e",
+        "ed"
+      ],
+      "or": [
+        "o",
+        "oppure"
+      ],
+      "notes": [
+        "per",
+        "con"
+      ],
+      "units": [
+        "barattolo",
+        "bicchiere",
+        "bustina",
+        "cucchiai",
+        "cucchiaini",
+        "cucchiaino",
+        "cucchiaio",
+        "fetta",
+        "fette",
+        "foglia",
+        "foglie",
+        "grammi",
+        "litro",
+        "mazzetto",
+        "pizzico",
+        "rametto",
+        "spicchi",
+        "spicchio",
+        "tazza",
+        "vasetto"
+      ],
+      "names": {
+        "fecola di patate": null,
+        "latte di mandorle": null,
+        "panna fresca": "cream",
+        "panna liquida": "cream",
+        "patatine novelle": "baby_potatoes",
+        "pesce spada": null,
+        "spicchi d'aglio": "garlic",
+        "spicchio d'aglio": "garlic",
+        "tuorli": "egg_yolk",
+        "tuorlo": "egg_yolk"
+      }
+    },
+    "ko": {
+      "and": [
+        "및"
+      ],
+      "or": [
+        "또는"
+      ],
+      "units": [
+        "개",
+        "큰술",
+        "작은술",
+        "컵",
+        "스푼",
+        "약간",
+        "장",
+        "대",
+        "알",
+        "쪽",
+        "마리"
+      ],
+      "names": {
+        "간장": "soy_sauce",
+        "다진 마늘": "garlic",
+        "대파": "leek",
+        "식용유": "cooking_oil",
+        "쪽파": "spring_onions",
+        "참기름": "sesame_oil",
+        "통마늘": "garlic",
+        "통후추": "peppercorns",
+        "후추": "pepper",
+        "후춧가루": "pepper"
+      }
+    },
+    "lt": {
+      "and": [
+        "ir"
+      ],
+      "or": [
+        "ar",
+        "arba"
+      ],
+      "notes": [
+        "su"
+      ],
+      "units": [
+        "g",
+        "kg",
+        "l",
+        "ml",
+        "mililitrų",
+        "šaukštas",
+        "šaukštai",
+        "šaukštelis",
+        "šaukšteliai",
+        "stiklinė",
+        "skiltelė",
+        "saujelė",
+        "gramų",
+        "vnt"
+      ],
+      "names": {
+        "cukraus": "sugar",
+        "druskos": "salt",
+        "grietinėlė": "cream",
+        "grietinėlės": "cream",
+        "kakava": "cocoa",
+        "kakavos": "cocoa",
+        "kiaušiniai": "eggs",
+        "kiaušinių": "eggs",
+        "kondensuotas pienas": "condensed_milk",
+        "kondensuoto pieno": "condensed_milk",
+        "miltų": "flour",
+        "skiltelė česnako": "garlic",
+        "sviesto": "butter",
+        "vandens": "water",
+        "česnako": "garlic"
+      }
+    },
+    "lv": {
+      "and": [
+        "un"
+      ],
+      "or": [
+        "vai"
+      ],
+      "notes": [
+        "ar"
+      ]
+    },
+    "nb_NO": {
+      "and": [
+        "og"
+      ],
+      "or": [
+        "eller"
+      ],
+      "notes": [
+        "til",
+        "med"
+      ],
+      "units": [
+        "boks",
+        "bunt",
+        "båt",
+        "dl",
+        "fedd",
+        "gram",
+        "klype",
+        "kopp",
+        "liter",
+        "neve",
+        "pakke",
+        "pk",
+        "potte",
+        "skive",
+        "skiver",
+        "spiseskje",
+        "ss",
+        "stk",
+        "teskje",
+        "ts"
+      ],
+      "names": {
+        "bladpersille": "parsley",
+        "eggeplomme": "egg_yolk",
+        "hvitløkfedd": "garlic",
+        "hvitløksfedd": "garlic",
+        "karripulver": "curry_powder",
+        "kremfløte": "cream",
+        "lettmelk": "milk",
+        "meierismør": "butter",
+        "slangeagurk": "cucumber"
+      }
+    },
+    "nl": {
+      "and": [
+        "en"
+      ],
+      "or": [
+        "of"
+      ],
+      "notes": [
+        "voor",
+        "met"
+      ],
+      "units": [
+        "blik",
+        "blikje",
+        "bosje",
+        "eetlepel",
+        "eetlepels",
+        "el",
+        "gram",
+        "handje",
+        "kopje",
+        "liter",
+        "plak",
+        "plakken",
+        "pot",
+        "potje",
+        "scheutje",
+        "snuf",
+        "snufje",
+        "stuk",
+        "stuks",
+        "takje",
+        "takjes",
+        "teen",
+        "teentje",
+        "teentjes",
+        "theelepel",
+        "theelepels",
+        "tl",
+        "zakje"
+      ],
+      "names": {
+        "bloem": "flour",
+        "ei": "eggs",
+        "eierdooier": "egg_yolk",
+        "eierdooiers": "egg_yolk",
+        "eieren": "eggs",
+        "laurierblaadjes": "bay_leaf",
+        "paddenstoelen": "mushrooms",
+        "paprikapoeder": "paprika_seasoning",
+        "Parmezaanse kaas": "parmesan",
+        "plantaardige melk": null,
+        "rode ui": "red_onions",
+        "rodewijnazijn": "red_wine_vinegar",
+        "roomboter": "butter",
+        "tarwebloem": "wheat_flour",
+        "teen knoflook": "garlic",
+        "teentje knoflook": "garlic",
+        "tomatenpuree": "tomato_paste",
+        "ui": "onion",
+        "uien": "onion",
+        "vissaus": null
+      }
+    },
+    "pl": {
+      "and": [
+        "i"
+      ],
+      "or": [
+        "lub",
+        "albo"
+      ],
+      "notes": [
+        "do",
+        "na",
+        "z",
+        "ze"
+      ],
+      "units": [
+        "garść",
+        "gram",
+        "kawałek",
+        "kostka",
+        "litr",
+        "łyżeczka",
+        "łyżeczki",
+        "łyżka",
+        "łyżki",
+        "opakowanie",
+        "pęczek",
+        "plaster",
+        "plastry",
+        "puszka",
+        "szczypta",
+        "szklanka",
+        "szklanki",
+        "sztuka",
+        "sztuki",
+        "ząbek",
+        "ząbki"
+      ],
+      "names": {
+        "cukru": "sugar",
+        "ogórka": "cucumber",
+        "ogórków": "cucumber",
+        "soli": "salt"
+      }
+    },
+    "pt": {
+      "and": [
+        "e"
+      ],
+      "or": [
+        "ou"
+      ],
+      "notes": [
+        "para",
+        "com"
+      ],
+      "units": [
+        "colher",
+        "colheres",
+        "copo",
+        "dente",
+        "dentes",
+        "folha",
+        "folhas",
+        "fatia",
+        "fatias",
+        "grama",
+        "gramas",
+        "lata",
+        "litro",
+        "maço",
+        "pacote",
+        "pitada",
+        "punhado",
+        "ramo",
+        "sopa",
+        "unidade",
+        "unidades",
+        "xícara",
+        "xícaras",
+        "chá"
+      ],
+      "names": {
+        "dente de alho": "garlic",
+        "dentes de alho": "garlic"
+      }
+    },
+    "pt_BR": {
+      "names": {
+        "azeite": "olive_oil",
+        "catchup": "ketchup",
+        "gema": "egg_yolk",
+        "gemas": "egg_yolk",
+        "leite de amêndoas": null,
+        "salsinha": "parsley"
+      }
+    },
+    "ro": {
+      "and": [
+        "și"
+      ],
+      "or": [
+        "sau"
+      ],
+      "notes": [
+        "pentru",
+        "cu"
+      ],
+      "units": [
+        "bucată",
+        "bucăți",
+        "cană",
+        "căni",
+        "catel",
+        "căței",
+        "felie",
+        "felii",
+        "frunze",
+        "grame",
+        "legătură",
+        "lingură",
+        "linguri",
+        "linguriță",
+        "lingurițe",
+        "litru",
+        "pahar",
+        "pliculeț",
+        "praf"
+      ],
+      "names": {
+        "biscuiti": "cookies",
+        "căței de usturoi": "garlic",
+        "galbenusuri": "egg_yolk"
+      }
+    },
+    "ru": {
+      "and": [
+        "и"
+      ],
+      "or": [
+        "или"
+      ],
+      "notes": [
+        "для",
+        "с"
+      ],
+      "units": [
+        "банка",
+        "веточка",
+        "головка",
+        "горсть",
+        "грамм",
+        "зубчик",
+        "зубчика",
+        "кг",
+        "кусок",
+        "литр",
+        "ломтик",
+        "пучок",
+        "стакан",
+        "стакана",
+        "стебель",
+        "стебля",
+        "ст",
+        "столовая",
+        "ч",
+        "чайная",
+        "шт",
+        "щепотка"
+      ],
+      "names": {
+        "соли": "salt"
+      }
+    },
+    "sk": {
+      "and": [
+        "a"
+      ],
+      "or": [
+        "alebo"
+      ],
+      "notes": [
+        "na",
+        "do",
+        "s",
+        "so"
+      ],
+      "units": [
+        "balenie",
+        "gram",
+        "hrnček",
+        "hrsť",
+        "kus",
+        "kusy",
+        "lyžica",
+        "lyžice",
+        "lyžička",
+        "lyžičky",
+        "liter",
+        "plátok",
+        "plátky",
+        "strúčik",
+        "strúčiky",
+        "vrecko",
+        "zväzok",
+        "štipka"
+      ],
+      "names": {
+        "smotana na šľahanie": "cream",
+        "soli": "salt",
+        "čierne korenie": "pepper"
+      }
+    },
+    "sl": {
+      "and": [
+        "in"
+      ],
+      "or": [
+        "ali"
+      ],
+      "notes": [
+        "za",
+        "z",
+        "s"
+      ],
+      "units": [
+        "čajna",
+        "dag",
+        "dl",
+        "g",
+        "jedilna",
+        "kg",
+        "kozarec",
+        "l",
+        "ml",
+        "pest",
+        "pesti",
+        "ščepec",
+        "skodelica",
+        "strok",
+        "stroka",
+        "zavitek",
+        "žlica",
+        "žlice",
+        "žlička",
+        "žličke"
+      ],
+      "names": {
+        "jajce": "eggs",
+        "jajci": "eggs",
+        "medu": "honey",
+        "orehov": "walnuts",
+        "strok česna": "garlic"
+      }
+    },
+    "sr": {
+      "and": [
+        "и"
+      ],
+      "or": [
+        "или"
+      ],
+      "notes": [
+        "за",
+        "са"
+      ],
+      "units": [
+        "kašika",
+        "kašike",
+        "kašičica",
+        "kašičice",
+        "kesica",
+        "čaša",
+        "šolja",
+        "list",
+        "listića"
+      ]
+    },
+    "sv": {
+      "and": [
+        "och"
+      ],
+      "or": [
+        "eller"
+      ],
+      "notes": [
+        "till",
+        "för",
+        "med"
+      ],
+      "units": [
+        "burk",
+        "dl",
+        "gram",
+        "klyfta",
+        "klyftor",
+        "knippe",
+        "krm",
+        "kruka",
+        "liter",
+        "msk",
+        "näve",
+        "nypa",
+        "paket",
+        "skiva",
+        "skivor",
+        "st",
+        "tsk"
+      ],
+      "names": {
+        "bladpersilja": "parsley",
+        "fetaost": "feta",
+        "flingsalt": "sea_salt",
+        "sodavatten": "sparkling_water",
+        "strösocker": "sugar",
+        "svartpeppar": "pepper",
+        "vispgrädde": "cream",
+        "vitlöksklyfta": "garlic",
+        "vitlöksklyftor": "garlic",
+        "vitpeppar": "pepper",
+        "äggula": "egg_yolk",
+        "äggulor": "egg_yolk"
+      }
+    },
+    "ta": {
+      "and": [
+        "மற்றும்"
+      ],
+      "or": [
+        "அல்லது"
+      ]
+    },
+    "tr": {
+      "and": [
+        "ve"
+      ],
+      "or": [
+        "veya"
+      ],
+      "notes": [
+        "için",
+        "ile"
+      ],
+      "units": [
+        "adet",
+        "avuç",
+        "bardağı",
+        "bardak",
+        "çay",
+        "çorba",
+        "demet",
+        "diş",
+        "dilim",
+        "gram",
+        "kaşığı",
+        "kaşık",
+        "litre",
+        "paket",
+        "su",
+        "tane",
+        "tatlı",
+        "tutam"
+      ],
+      "names": {
+        "diş sarımsak": "garlic",
+        "sıvı yağ": "oil",
+        "toz şeker": "sugar",
+        "un": "flour",
+        "yeşil soğan": "spring_onions"
+      }
+    },
+    "uk": {
+      "and": [
+        "і",
+        "й",
+        "та"
+      ],
+      "or": [
+        "або"
+      ],
+      "notes": [
+        "для",
+        "з"
+      ],
+      "units": [
+        "банка",
+        "головка",
+        "грам",
+        "зубчик",
+        "зубчики",
+        "кг",
+        "літр",
+        "ложка",
+        "ложки",
+        "пучок",
+        "склянка",
+        "скибка",
+        "ст",
+        "столова",
+        "ч",
+        "чайна",
+        "шт",
+        "щіпка"
+      ],
+      "names": {
+        "зубчик часнику": "garlic",
+        "картоплин": "potatoes",
+        "картоплина": "potatoes",
+        "морквина": "carrots",
+        "солі": "salt",
+        "цибулина": "onion",
+        "цибулини": "onion"
+      }
+    },
+    "zh_Hans": {
+      "and": [
+        "和"
+      ],
+      "or": [
+        "或"
+      ],
+      "names": {
+        "白砂糖": "sugar",
+        "细砂糖": "sugar"
+      }
+    },
+    "zh_Hant": {
+      "and": [
+        "和"
+      ],
+      "or": [
+        "或"
+      ]
+    }
+  }
+}

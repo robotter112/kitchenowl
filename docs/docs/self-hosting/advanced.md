@@ -150,7 +150,7 @@ See [AI & Ingredient Parsing](./ingredient_parsing.md) for OpenAI, Ollama, and O
 :   Enable the AI recipe generator ("AI" button when adding recipes). Requires `LLM_MODEL`.
 
 `NLP_IF_EN`
-:   When set to any non-empty value, use the fast local NLP parser instead of the LLM for English recipes.
+:   When set to any non-empty value, use the built-in detection instead of the LLM for English recipes.
 
 `OPENAI_API_KEY` / `OPENROUTER_API_KEY` / *etc.*
 :   Provider API key. See the [LiteLLM providers docs](https://docs.litellm.ai/docs/providers).

@@ -1,13 +1,15 @@
 # AI & Ingredient Parsing
 
-When scraping recipes from the web, multiple strategies are available to map ingredients to household items.
-Scraping returns a list of raw ingredient strings (like `3 cloves garlic`, `1/2 teaspoon salt`, `2 carrots chopped`) from which KitchenOwl extracts the ingredient name and description, then maps the names to existing household items.
+When a recipe is imported from a website, KitchenOwl gets a list of raw ingredient lines (like `3 cloves garlic`, `500 g de farine` or `2 Zwiebeln, gewürfelt`) and finds the matching items of your household.
 
-The default method uses a local [natural language processing (NLP) model](https://github.com/strangetom/ingredient-parser/) trained on English ingredients. To use only this method, leave `LLM_MODEL` empty.
+This works out of the box, without a model or an API key. KitchenOwl knows its default items in more than 30 languages and uses them as a dictionary. The recipe can be in another language than your household: `farine`, `flour` and `Mehl` all find the item you use for flour, even if you renamed it. An ingredient that is not known yet is suggested as a new item.
 
-Alternatively, you can configure a Large Language Model (LLM) via [LiteLLM](https://docs.litellm.ai/docs/providers). Using an LLM requires more resources or an API key, but provides better results—especially for languages other than English—and can automatically translate ingredient names into your household language.
+Optionally, you can configure a Large Language Model (LLM) via [LiteLLM](https://docs.litellm.ai/docs/providers). It understands ingredients that are not in the dictionary, translates new items into your household language, and keeps an eye on details like optional ingredients. If its answer is not usable, the built-in detection is used.
 
-The same LLM configuration also enables the **AI recipe generator** ("AI" button when adding recipes), which can be turned off with `LLM_RECIPE_GENERATION: "false"`. If you want to keep using the fast local NLP parser for English recipes while using the LLM for other languages, set `NLP_IF_EN: "true"`.
+The same LLM configuration also enables the **AI recipe generator** ("AI" button when adding recipes), which can be turned off with `LLM_RECIPE_GENERATION: "false"`. If you want to use the built-in detection for English recipes and the LLM only for other languages, set `NLP_IF_EN: "true"`.
+
+!!! tip "Improve your language"
+    Is a common ingredient of your language not detected? Everything KitchenOwl knows about a language besides the default items is in [`backend/templates/ingredients.json`](https://github.com/TomBursch/kitchenowl/blob/main/backend/templates/ingredients.json): units, words like *and*, *or* and *for*, and other names of the default items. No programming is required to add a word.
 
 ## OpenAI
 
@@ -19,7 +21,7 @@ environment:
 
 ## Ollama
 
-Ollama is a locally hosted LLM. You can also run it on a remote host (e.g. your desktop), and when the host is unreachable KitchenOwl automatically falls back to the local NLP method. Prefix the model name with `ollama/`:
+Ollama is a locally hosted LLM. You can also run it on a remote host (e.g. your desktop), and when the host is unreachable KitchenOwl automatically falls back to the built-in detection. Prefix the model name with `ollama/`:
 
 ```yml
 environment:

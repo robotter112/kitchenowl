@@ -168,18 +168,20 @@ def scrapeHTMLStream(
     except RecipeScrapersExceptions:
         pass
     parsed_ingredients = yield from parseIngredientsStream(
-        scraper.ingredients(), household.language, sourceLanguageCode, household
+        scraper.ingredients(), household, sourceLanguageCode
     )
     for ingredient in parsed_ingredients:
-        name = ingredient.name if ingredient.name else ingredient.originalText or ""
-        item = Item.find_name_starts_with(household.id, name)
-        if item:
-            items[ingredient.originalText] = item.obj_to_dict() | {
-                "description": ingredient.description,
-                "optional": ingredient.optional,
-            }
-        else:
+        if not ingredient.name:
             items[ingredient.originalText] = None
+            continue
+        items[ingredient.originalText] = (
+            ingredient.item.obj_to_dict()
+            if ingredient.item
+            else {"name": ingredient.name}
+        ) | {
+            "description": ingredient.description,
+            "optional": ingredient.optional,
+        }
     return {
         "recipe": recipe.obj_to_dict(),
         "items": items,
