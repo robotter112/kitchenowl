@@ -245,6 +245,13 @@ def test_heading_has_no_ingredient(get_household: GetHousehold):
     assert match(get_household("en"), "For the dough:", "") == [[], []]
 
 
+def test_suggest(get_household: GetHousehold):
+    matcher = ItemMatcher(get_household("de"), [])
+    assert "Mehl" in matcher.suggest("100 g wholemeal flour")
+    assert "Gemüsebrühe" in matcher.suggest("n. B. Gemüsebrühepulver")
+    assert len(matcher.suggest("1 Zwiebel")) <= 6
+
+
 @pytest.mark.parametrize(
     "code,language",
     [
@@ -266,6 +273,29 @@ def test_find_language(code: str | None, language: str | None):
 
 def test_detect_language_of_inflected_words():
     assert detect_language(["500 g mąki", "2 łyżki oliwy", "szczypta soli"]) == "pl"
+
+
+def test_match_name_with_help_of_an_llm():
+    household = import_household("zh_Hans")
+    own = Item.create_by_name(household.id, "烟熏甜椒粉")
+    matcher = ItemMatcher(household, [])
+
+    def key(name: str, english: str, selected: str = "") -> str | None:
+        item = matcher.match_name(name, english, selected).item
+        return item.default_key if item else None
+
+    # both names mean potato, only the second one is a default item
+    assert matcher.match_name("土豆").item is None
+    assert key("土豆", "potato") == "potatoes"
+    # the selected item is too general, almond milk no default item
+    assert key("紫洋葱", "red onion", "洋葱") == "red_onions"
+    assert key("杏仁奶", "almond milk", "牛奶") is None
+    # varieties are the same product
+    assert key("特级初榨橄榄油", "extra virgin olive oil") == "olive_oil"
+    # the selected item and the name agree
+    assert key("洋葱", "red onion", "洋葱") == "onion"
+    # items the household created itself come first
+    assert matcher.match_name("甜椒粉", "smoked paprika", own.name).item == own
 
 
 def test_detect_language():

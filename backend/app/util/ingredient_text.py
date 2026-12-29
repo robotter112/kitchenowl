@@ -85,6 +85,10 @@ def stems(word: str) -> set[str]:
     return {word, *(word[:end] for end in range(max(4, len(word) - 2), len(word)))}
 
 
+def trigrams(word: str) -> set[str]:
+    return {word[i : i + 3] for i in range(max(1, len(word) - 2))}
+
+
 def describe_amount(before: str, after: str) -> str:
     """The amount of an ingredient from the text before and after its name"""
     after = without_brackets(after)

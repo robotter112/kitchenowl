@@ -31,12 +31,21 @@ INGREDIENT_SCHEMA = {
             "items": {
                 "type": "object",
                 "properties": {
+                    "line": {"type": "integer"},
+                    "known": {"type": "string"},
                     "name": {"type": "string"},
+                    "english": {"type": "string"},
                     "description": {"type": "string"},
                     "optional": {"type": "boolean"},
-                    "original_text": {"type": "string"},
                 },
-                "required": ["name", "description", "optional", "original_text"],
+                "required": [
+                    "line",
+                    "known",
+                    "name",
+                    "english",
+                    "description",
+                    "optional",
+                ],
                 "additionalProperties": False,
             },
         },
@@ -72,55 +81,42 @@ class IngredientParsingResult:
 
 
 def parseLLM(
-    ingredients: list[str],
-    targetLanguageCode: str | None = None,
-    household: Household | None = None,
-) -> list[IngredientParsingResult] | None:
-    if not LLM_MODEL:
-        return None
-
-    languageCode = targetLanguageCode or (household.language if household else None)
-    language = (
-        SUPPORTED_LANGUAGES.get(languageCode, "the same language as the input")
-        if languageCode
-        else "the same language as the input"
+    ingredients: list[str], household: Household, matcher: ItemMatcher
+) -> dict[int, list[IngredientParsingResult]]:
+    """
+    Returns the ingredients by the index of their line. Lines the model skipped are
+    missing, so a single mistake does not affect the other lines.
+    """
+    language = SUPPORTED_LANGUAGES.get(
+        household.language or "", "the same language as the input"
     )
-    existing = (
-        [e.name for e in Item.all_from_household_by_name(household.id)]
-        if household
-        else []
-    )
-    existing_rule = (
-        f"\n- If an ingredient matches one of the existing ingredients, use the existing name exactly. Existing ingredients: {json.dumps(existing, ensure_ascii=False)}"
-        if existing
-        else ""
-    )
-
     systemMessage = f"""
-You are an ingredient parser for the recipe app KitchenOwl. Parse every ingredient from the user's list and return only JSON matching this schema:
+You are an ingredient parser for the recipe app KitchenOwl. The user sends the numbered ingredient lines of a recipe. Return only JSON matching this schema:
 {json.dumps(INGREDIENT_SCHEMA)}
 
-- items: the ingredients. name is the singular ingredient name without amounts, description is the amount and unit (e.g. "200 g" or "2"), optional is true only for garnishes or optional extras, original_text is the original text of the ingredient as scraped from the website{existing_rule}
-- Write all ingredients in {language}
+- Every line has one item. If a line needs several ingredients (salt and pepper), it has one item for each of them. If it offers alternatives (butter or margarine), use only the first
+- line: the number of the line
+- known: the item of the "known" list of the line that is the same product, copied exactly. Whoever buys it must have the right ingredient for the recipe: pepper is right for ground black pepper and sugar for granulated sugar, but milk is wrong for almond milk, chicken for duck and sauce for marinara sauce. Empty if none of them is right
+- name: the ingredient to buy in {language}, singular, without amount and preparation. Empty if the line is no ingredient, like a heading
+- english: the common English name of the ingredient, without amount and preparation
+- description: the amount and unit as written in the line (e.g. "200 g" or "2"), empty if there is none
+- optional: true only for garnishes or optional extras
 
 Return only JSON and nothing else.
 """
-
-    messages = [
-        {
-            "role": "system",
-            "content": systemMessage,
-        },
-        {
-            "role": "user",
-            "content": json.dumps(ingredients, ensure_ascii=False),
-        },
+    known = [matcher.suggest(text) for text in ingredients]
+    lines = [
+        {"line": i, "text": text, "known": names}
+        for i, (text, names) in enumerate(zip(ingredients, known), 1)
     ]
 
     response = completion(
         model=cast(str, LLM_MODEL),
         api_base=LLM_API_URL,
-        messages=messages,
+        messages=[
+            {"role": "system", "content": systemMessage},
+            {"role": "user", "content": json.dumps(lines, ensure_ascii=False)},
+        ],
         response_format={
             "type": "json_schema",
             "json_schema": {
@@ -134,21 +130,35 @@ Return only JSON and nothing else.
     content = response.choices[0].message.content
     # tolerate providers that ignore response_format and wrap the JSON in text or code fences
     data = json.loads(content[content.find("{") : content.rfind("}") + 1])
-    llmResponse = data.get("items") or []
-    if len(llmResponse) != len(ingredients):
-        return None
-    parsedIngredients = []
-    for i, item in enumerate(llmResponse):
-        parsedIngredients.append(
-            IngredientParsingResult(
-                str(item.get("original_text") or ingredients[i]),
-                str(item.get("name") or "").strip()[:128],
-                str(item.get("description") or ""),
-                bool(item.get("optional")),
-            )
-        )
 
-    return parsedIngredients
+    parsed: dict[int, list[IngredientParsingResult]] = {}
+    for item in data.get("items") or []:
+        number = item.get("line")
+        if not isinstance(number, int) or not 0 < number <= len(ingredients):
+            continue
+        results = parsed.setdefault(number - 1, [])
+        name = str(item.get("name") or "").strip()[:128]
+        if name:
+            selected = str(item.get("known") or "")
+            match = matcher.match_name(
+                name,
+                str(item.get("english") or ""),
+                selected if selected in known[number - 1] else "",
+            )
+            results.append(
+                IngredientParsingResult(
+                    ingredients[number - 1],
+                    match.name,
+                    str(item.get("description") or ""),
+                    bool(item.get("optional")),
+                    match.item,
+                )
+            )
+    for results in parsed.values():
+        if len(results) > 1:
+            for result in results:
+                result.originalText = f"{result.originalText} ({result.name})"
+    return parsed
 
 
 def parseIngredientsStream(
@@ -158,28 +168,26 @@ def parseIngredientsStream(
 ) -> Generator[dict[str, Any], None, list[IngredientParsingResult]]:
     if not ingredients:
         return []
-    en_pattern = r"^en"
-    matcher = ItemMatcher(household, ingredients, sourceLanguageCode)
-
-    if LLM_MODEL:
-        if not NLP_IF_EN and not re.match(en_pattern, sourceLanguageCode or ""):
-            yield {"status": "detecting_ingredients_ai"}
-            try:
-                res = parseLLM(ingredients, household.language, household)
-                if res:
-                    for result in res:
-                        match = matcher.match_name(result.name or "")
-                        result.name, result.item = match.name, match.item
-                    return res
-            except Exception:
-                current_app.logger.exception("Error parsing ingredients")
     yield {"status": "detecting_ingredients"}
+    matcher = ItemMatcher(household, ingredients, sourceLanguageCode)
+    parsed: dict[int, list[IngredientParsingResult]] = {}
+
+    if LLM_MODEL and not (NLP_IF_EN and re.match(r"^en", sourceLanguageCode or "")):
+        yield {"status": "detecting_ingredients_ai"}
+        try:
+            parsed = parseLLM(ingredients, household, matcher)
+        except Exception:
+            current_app.logger.exception("Error parsing ingredients")
+
     results: list[IngredientParsingResult] = []
-    for line, matches in zip(ingredients, matcher.match_lines(ingredients)):
-        results += [
-            IngredientParsingResult(m.text, m.name, m.description, item=m.item)
-            for m in matches
-        ] or [IngredientParsingResult(line, None, None)]
+    for i, matches in enumerate(matcher.match_lines(ingredients)):
+        results += parsed.get(
+            i,
+            [
+                IngredientParsingResult(m.text, m.name, m.description, item=m.item)
+                for m in matches
+            ],
+        ) or [IngredientParsingResult(ingredients[i], None, None)]
     return results
 
 

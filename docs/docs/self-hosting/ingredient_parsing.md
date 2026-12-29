@@ -4,7 +4,9 @@ When a recipe is imported from a website, KitchenOwl gets a list of raw ingredie
 
 This works out of the box, without a model or an API key. KitchenOwl knows its default items in more than 30 languages and uses them as a dictionary. The recipe can be in another language than your household: `farine`, `flour` and `Mehl` all find the item you use for flour, even if you renamed it. An ingredient that is not known yet is suggested as a new item.
 
-Optionally, you can configure a Large Language Model (LLM) via [LiteLLM](https://docs.litellm.ai/docs/providers). It understands ingredients that are not in the dictionary, translates new items into your household language, and keeps an eye on details like optional ingredients. If its answer is not usable, the built-in detection is used.
+Optionally, you can configure a Large Language Model (LLM) via [LiteLLM](https://docs.litellm.ai/docs/providers). It understands ingredients that are not in the dictionary, translates new items into your household language, and keeps an eye on details like optional ingredients. Lines the LLM does not answer correctly fall back to the built-in detection.
+
+Only the ingredient lines and a few similar item names per line are sent to the LLM, which fits into the default context of Ollama (4096 tokens). Very small models can be worse than the built-in detection, so compare the results before you keep one.
 
 The same LLM configuration also enables the **AI recipe generator** ("AI" button when adding recipes), which can be turned off with `LLM_RECIPE_GENERATION: "false"`. If you want to use the built-in detection for English recipes and the LLM only for other languages, set `NLP_IF_EN: "true"`.
 

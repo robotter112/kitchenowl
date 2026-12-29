@@ -32,6 +32,7 @@ from app.util.ingredient_text import (
     similarity,
     split_words,
     stems,
+    trigrams,
     without_brackets,
 )
 
@@ -250,11 +251,15 @@ class ItemMatcher:
                 self._without_spaces.setdefault("".join(term.words), term)
 
         self._by_prefix: dict[str, list[tuple[Term, int]]] = defaultdict(list)
+        self._by_trigram: dict[str, list[Term]] = defaultdict(list)
         used_by: dict[str, set[str]] = defaultdict(set)
         for term in self._terms.values():
             for position, word in enumerate(term.words):
                 self._by_prefix[word[:3]].append((term, position))
                 used_by[word].add(term.key or self._name(term))
+            if term.item:
+                for trigram in {t for word in term.words for t in trigrams(word)}:
+                    self._by_trigram[trigram].append(term)
         # rare words tell more about an ingredient: feta says more than cheese
         self._weights = {
             word: log((len(self._terms) + 1) / len(names))
@@ -303,12 +308,44 @@ class ItemMatcher:
             for hit, start, end in zip(parts, starts, ends)
         ]
 
-    def match_name(self, name: str) -> Match:
-        """The item for the name of an ingredient, without any amount or note"""
-        term = self._find_term(name)
-        if not term:
+    def match_name(self, name: str, english: str = "", selected: str = "") -> Match:
+        """
+        The item for the name of an ingredient, without any amount or note. An LLM can
+        also tell its English name, which leads to the default items from every language,
+        and which one of the suggested items it selected.
+        """
+        by_selection = self._find_term(selected)
+        by_english = self._find_term(english)
+        by_name = self._find_term(name)
+        if by_selection and by_selection.item and not by_selection.key:
+            terms = [by_selection]  # the household created this item itself
+        elif self._is_other_product(english):
+            terms = [by_name]
+        elif by_selection and by_name and by_selection.item is by_name.item:
+            terms = [by_selection]
+        else:
+            terms = [by_english, by_selection, by_name]
+        found = [term for term in terms if term]
+        if not found:
             return Match(name, name)
+        term = next((term for term in found if term.item), found[0])
         return Match(name, self._name(term, name), item=term.item)
+
+    def suggest(self, line: str, limit: int = 6) -> list[str]:
+        """The names of the items that are most similar to a line, the best one first"""
+        content = self._read(line)
+        shared = Counter(
+            term
+            for trigram in {t for word in content.words for t in trigrams(word.text)}
+            for term in self._by_trigram.get(trigram, [])
+        )
+        similar = sorted(
+            shared,
+            key=lambda term: -shared[term] / sum(len(trigrams(w)) for w in term.words),
+        )
+        terms = [hit.term for hit in self._find_hits(content)] + similar[:limit]
+        names = [self._name(term) for term in terms if term.item or term.key]
+        return list(dict.fromkeys(names))[:limit]
 
     def _find_term(self, name: str) -> Term | None:
         """
@@ -326,6 +363,11 @@ class ItemMatcher:
             if self._varieties.issuperset(rest):
                 return hit.term
         return None
+
+    def _is_other_product(self, name: str) -> bool:
+        """Whether a name only sounds like a default item, almond milk is no milk"""
+        hits = self._find_hits(self._read(name))
+        return bool(hits) and not (hits[0].term.item or hits[0].term.key)
 
     def _name(self, term: Term, text: str = "") -> str:
         """How the household calls the item of a term, or the text if it is unknown"""
