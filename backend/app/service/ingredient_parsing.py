@@ -23,6 +23,15 @@ def completion(*args, **kwargs):
     return litellm_completion(*args, **kwargs)
 
 
+def _reasoning_effort() -> str | None:
+    """
+    Assigning ingredients needs no long thinking. Models on Ollama think by default,
+    which takes minutes on a local GPU.
+    """
+    default = "none" if (LLM_MODEL or "").startswith("ollama") else None
+    return os.getenv("LLM_REASONING_EFFORT") or default
+
+
 INGREDIENT_SCHEMA = {
     "type": "object",
     "properties": {
@@ -125,6 +134,7 @@ Return only JSON and nothing else.
                 "schema": INGREDIENT_SCHEMA,
             },
         },
+        reasoning_effort=_reasoning_effort(),
         drop_params=True,
     )
     content = response.choices[0].message.content

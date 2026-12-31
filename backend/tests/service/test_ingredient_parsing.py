@@ -130,6 +130,30 @@ def test_llm_translates_to_english(household: Household, respond):
     assert parse(household)[-1] == ("2 oignons", "Zwiebel", "2", True)
 
 
+@pytest.mark.parametrize(
+    "model,setting,effort",
+    [
+        ("openai/qwen4", "", None),
+        ("openai/qwen4", "low", "low"),
+        ("ollama/gemma4", "", "none"),
+        ("ollama_chat/gemma4", "medium", "medium"),
+    ],
+)
+def test_reasoning_effort(
+    household: Household,
+    respond,
+    monkeypatch: pytest.MonkeyPatch,
+    model: str,
+    setting: str,
+    effort: str | None,
+):
+    calls = respond(answer((2, "Mehl", "500 g")))
+    monkeypatch.setattr(ingredient_parsing, "LLM_MODEL", model)
+    monkeypatch.setenv("LLM_REASONING_EFFORT", setting)
+    parse(household)
+    assert calls[0]["reasoning_effort"] == effort
+
+
 def test_invalid_llm_answer(household: Household, respond):
     respond("Sorry, I can't do that")
     assert ("2 oignons", "Zwiebel", "2", True) in parse(household)

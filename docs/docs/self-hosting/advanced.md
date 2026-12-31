@@ -146,6 +146,9 @@ See [AI & Ingredient Parsing](./ingredient_parsing.md) for OpenAI, Ollama, and O
 `LLM_API_URL`
 :   Custom API base URL for your LLM provider (e.g. Ollama server URL or OpenRouter endpoint).
 
+`LLM_REASONING_EFFORT` — default: `none` *(for Ollama)*
+:   How long a thinking model may think before it assigns the ingredients of a recipe, e.g. `none` or `low`. See [Thinking Models](./ingredient_parsing.md#thinking-models).
+
 `LLM_RECIPE_GENERATION` — default: `true` *(when `LLM_MODEL` is set)*
 :   Enable the AI recipe generator ("AI" button when adding recipes). Requires `LLM_MODEL`.
 

@@ -53,6 +53,17 @@ environment:
   OPENAI_API_KEY: your-api-key # Use a placeholder like "not-needed" if auth is disabled
 ```
 
+## Thinking Models
+
+Many models think before they answer. This takes most of the time of an import, but it hardly matters for the ingredients: with Qwen4 35B a recipe takes 0.6 instead of 3.3 seconds without thinking, and 98% instead of 99% of the ingredients are assigned to the right item. You can turn it off with:
+
+```yml
+environment:
+  LLM_REASONING_EFFORT: none
+```
+
+Some models ignore `none` or don't accept it, try `low` for them. With Ollama it is `none` by default, because thinking can take minutes on a local GPU. The AI recipe generator and the import of websites without recipe data are not affected. They need the thinking for good results.
+
 ## Other Providers
 
 KitchenOwl uses [LiteLLM](https://github.com/BerriAI/litellm), so any provider supported by LiteLLM (such as Anthropic, Google Gemini, Mistral, Groq, Azure, AWS Bedrock, and more) can be configured by setting `LLM_MODEL` and the provider's corresponding API key environment variable.
